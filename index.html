@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burger Capital – Dubai's #1 Woodfire Burger Joint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#F5EEE0;color:#111;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+/* ── TOKENS ── */
+:root{
+  --cream:#F5EEE0;
+  --cream-dark:#EDE5D0;
+  --yellow:#F5B800;
+  --yellow-dark:#D9A200;
+  --black:#111111;
+  --gray:#666;
+  --light-gray:#F0E9D8;
+  --white:#FFFFFF;
+  --radius:12px;
+}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:var(--cream);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+  padding:0 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:68px;
+}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.nav-logo-icon{
+  background:var(--yellow);
+  width:36px;height:42px;
+  border-radius:50% 50% 40% 40%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;position:relative;
+}
+.nav-logo-icon::after{
+  content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  width:10px;height:10px;
+  background:var(--yellow);
+  clip-path:polygon(50% 100%,0 0,100% 0);
+}
+.nav-logo-text{line-height:1.1}
+.nav-logo-text strong{display:block;font-size:13px;font-weight:700;letter-spacing:0.5px;color:var(--black)}
+.nav-logo-text span{font-size:11px;font-weight:500;letter-spacing:1px;color:var(--black)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  font-size:13px;font-weight:500;color:var(--black);
+  text-decoration:none;letter-spacing:0.3px;
+  position:relative;padding-bottom:4px;
+}
+.nav-links a.active::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:var(--yellow);border-radius:2px;
+}
+.nav-links a:hover{color:var(--yellow-dark)}
+.nav-right{display:flex;align-items:center;gap:16px}
+.btn-order-nav{
+  background:var(--yellow);color:var(--black);
+  border:none;border-radius:30px;
+  padding:11px 22px;
+  font-size:12px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;cursor:pointer;
+  display:flex;align-items:center;gap:8px;
+  transition:background 0.2s,transform 0.15s;
+}
+.btn-order-nav:hover{background:var(--yellow-dark);transform:scale(1.03)}
+.hamburger{
+  background:none;border:none;cursor:pointer;
+  display:flex;flex-direction:column;gap:5px;padding:4px;
+}
+.hamburger span{width:22px;height:2px;background:var(--black);border-radius:2px;display:block}
+
+/* ── HERO ── */
+.hero{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 68px);
+  background:var(--cream);
+  overflow:hidden;
+}
+.hero-left{
+  padding:60px 50px 50px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;
+}
+.hero-eyebrow{
+  font-family:'Caveat',cursive;
+  font-size:26px;color:var(--black);
+  margin-bottom:8px;
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow-line{
+  display:inline-block;width:60px;height:3px;
+  background:var(--yellow);border-radius:2px;vertical-align:middle;
+}
+.hero-title{
+  font-family:'Permanent Marker',cursive;
+  font-size:clamp(56px,7vw,88px);
+  line-height:0.95;
+  color:var(--black);
+  margin-bottom:6px;
+  letter-spacing:-1px;
+}
+.hero-title em{
+  font-style:italic;display:block;
+  -webkit-text-stroke:2px var(--black);
+}
+.hero-title-underline{
+  width:260px;height:4px;
+  background:var(--yellow);
+  border-radius:2px;margin-bottom:24px;
+}
+.hero-body{
+  font-size:15px;color:#444;line-height:1.7;
+  margin-bottom:36px;max-width:400px;
+}
+.hero-body strong{color:var(--yellow-dark);font-weight:700}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+.btn-primary{
+  background:var(--yellow);color:var(--black);
+  border:2px solid var(--yellow);
+  border-radius:30px;padding:14px 28px;
+  font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:all 0.2s;
+}
+.btn-primary:hover{background:var(--yellow-dark);border-color:var(--yellow-dark);transform:translateY(-2px)}
+.btn-secondary{
+  background:transparent;color:var(--black);
+  border:2px solid var(--black);
+  border-radius:30px;padding:14px 28px;
+  font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:10px;
+  transition:all 0.2s;
+}
+.btn-secondary:hover{background:var(--black);color:var(--cream);transform:translateY(-2px)}
+.play-circle{
+  width:28px;height:28px;background:var(--black);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;color:#fff;flex-shrink:0;
+}
+.hero-social-proof{display:flex;align-items:center;gap:12px}
+.avatars{display:flex}
+.avatar{
+  width:34px;height:34px;border-radius:50%;
+  border:2px solid var(--cream);
+  background:linear-gradient(135deg,#c9a87a,#8B6E2A);
+  margin-left:-8px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:#fff;font-weight:700;overflow:hidden;
+}
+.avatar:first-child{margin-left:0}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.social-proof-text strong{font-size:18px;font-weight:700;color:var(--black);display:block}
+.social-proof-text span{font-size:12px;color:var(--gray)}
+.underline-yellow{
+  width:80px;height:2px;background:var(--yellow);
+  border-radius:2px;margin-top:2px;
+}
+
+.hero-right{
+  position:relative;overflow:hidden;
+  background:#1a1008;
+}
+.hero-burger-img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:center center;
+  display:block;
+}
+/* Burger placeholder with gradient */
+.hero-burger-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,#2a1800 0%,#1a0e00 40%,#3d2200 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero-burger-placeholder::before{
+  content:'🍔';
+  font-size:280px;
+  position:absolute;
+  right:-20px;top:50%;transform:translateY(-50%);
+  filter:drop-shadow(0 20px 60px rgba(0,0,0,0.8));
+  opacity:0.9;
+}
+.hero-badge{
+  position:absolute;bottom:60px;right:40px;
+  width:120px;height:120px;
+  background:var(--yellow);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  z-index:10;
+  animation:rotateBadge 12s linear infinite;
+}
+.hero-badge-text{
+  font-family:'Permanent Marker',cursive;
+  font-size:15px;line-height:1.3;color:var(--black);
+  transform:rotate(-10deg);
+}
+@keyframes rotateBadge{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+.hero-badge-inner{
+  position:absolute;
+  font-family:'Permanent Marker',cursive;
+  font-size:13px;line-height:1.3;color:var(--black);
+  text-align:center;animation:counterRotate 12s linear infinite;
+}
+@keyframes counterRotate{
+  0%{transform:rotate(0deg)}100%{transform:rotate(-360deg)}
+}
+.bc-watermark{
+  position:absolute;top:20px;right:20px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:80px;color:rgba(255,255,255,0.08);
+  line-height:1;letter-spacing:4px;
+  white-space:nowrap;
+}
+
+/* ── MOST LOVED ── */
+.most-loved{
+  background:var(--cream);
+  padding:50px 0 40px;
+  border-top:1px solid rgba(0,0,0,0.06);
+}
+.section-header{
+  display:flex;align-items:center;gap:10px;
+  padding:0 40px;margin-bottom:24px;
+}
+.section-title{font-size:20px;font-weight:700;letter-spacing:0.3px}
+.heart-icon{font-size:20px}
+
+.menu-scroll-wrap{position:relative}
+.menu-scroll{
+  display:flex;gap:16px;
+  overflow-x:auto;
+  padding:0 40px 20px;
+  scrollbar-width:none;
+}
+.menu-scroll::-webkit-scrollbar{display:none}
+.menu-card{
+  flex-shrink:0;width:160px;
+  background:var(--white);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,0.08);
+  transition:transform 0.25s,box-shadow 0.25s;
+  cursor:pointer;
+  position:relative;
+}
+.menu-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,0.14)}
+.menu-card-img{
+  width:100%;height:120px;
+  object-fit:cover;
+  background:linear-gradient(135deg,#c9853a,#8B4A10);
+  display:flex;align-items:center;justify-content:center;
+  font-size:52px;
+  position:relative;overflow:hidden;
+}
+.menu-card-img.img1{background:linear-gradient(135deg,#D4771A,#8B4A00)}
+.menu-card-img.img2{background:linear-gradient(135deg,#C9630A,#7A3500)}
+.menu-card-img.img3{background:linear-gradient(135deg,#D44A1A,#8B2A00)}
+.menu-card-img.img4{background:linear-gradient(135deg,#B87333,#6B3F1A)}
+.menu-card-img.img5{background:linear-gradient(135deg,#C48A2A,#7A5A10)}
+.menu-card-img.img6{background:linear-gradient(135deg,#8B4513,#5A2D0C)}
+.best-seller-badge{
+  position:absolute;top:8px;right:8px;
+  background:var(--black);color:var(--white);
+  font-size:8px;font-weight:700;letter-spacing:1px;
+  padding:5px 8px;border-radius:30px;text-transform:uppercase;
+  text-align:center;line-height:1.3;
+  border:1px solid var(--yellow);
+}
+.menu-card-body{padding:12px}
+.menu-card-name{font-size:12px;font-weight:700;color:var(--black);margin-bottom:6px;line-height:1.3}
+.menu-card-footer{display:flex;align-items:center;justify-content:space-between}
+.menu-card-price{font-size:13px;font-weight:700;color:var(--black)}
+.flame-icon{font-size:16px}
+
+.scroll-arrow{
+  position:absolute;right:40px;top:50%;transform:translateY(-70%);
+  width:40px;height:40px;background:var(--white);border-radius:50%;
+  border:1px solid rgba(0,0,0,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;cursor:pointer;
+  box-shadow:0 2px 12px rgba(0,0,0,0.12);
+  transition:background 0.2s;
+  z-index:10;
+}
+.scroll-arrow:hover{background:var(--yellow)}
+
+.view-full-menu{
+  text-align:center;margin-top:24px;
+  padding:0 40px;
+}
+.view-full-menu a{
+  font-size:13px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--black);
+  text-decoration:none;
+  padding-bottom:4px;
+  border-bottom:2px solid var(--yellow);
+  transition:color 0.2s;
+}
+.view-full-menu a:hover{color:var(--yellow-dark)}
+
+/* ── STORY SECTION ── */
+.story-section{
+  display:grid;grid-template-columns:1fr 1.2fr 0.9fr;
+  gap:0;
+  background:var(--cream);
+  border-top:1px solid rgba(0,0,0,0.07);
+  border-bottom:1px solid rgba(0,0,0,0.07);
+}
+.story-left{
+  padding:60px 40px 60px 50px;
+  border-right:1px solid rgba(0,0,0,0.07);
+}
+.story-eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gray);
+  margin-bottom:16px;
+}
+.story-headline{
+  font-size:clamp(24px,3vw,36px);
+  font-weight:800;line-height:1.15;
+  color:var(--black);margin-bottom:20px;
+}
+.story-body{
+  font-size:14px;color:#555;line-height:1.8;
+  margin-bottom:28px;
+}
+.story-signature{
+  font-family:'Caveat',cursive;
+  font-size:28px;color:var(--black);
+  margin-bottom:4px;
+}
+.story-signature-sub{font-size:12px;color:var(--gray)}
+
+.story-center{
+  position:relative;
+  background:#1a0e00;
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.story-video-placeholder{
+  width:100%;height:100%;min-height:400px;
+  background:linear-gradient(160deg,#2a1800,#1a0a00);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:16px;
+  position:relative;
+  cursor:pointer;
+}
+.story-video-placeholder::before{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,0.2) 0%,rgba(0,0,0,0.4) 100%);
+}
+.play-btn-big{
+  width:70px;height:70px;
+  background:rgba(255,255,255,0.9);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:var(--black);
+  position:relative;z-index:2;
+  transition:transform 0.2s,background 0.2s;
+  cursor:pointer;
+  padding-left:4px;
+}
+.play-btn-big:hover{transform:scale(1.1);background:#fff}
+.watch-story-label{
+  font-family:'Caveat',cursive;
+  font-size:22px;color:var(--white);
+  position:relative;z-index:2;
+  text-align:center;line-height:1.2;
+}
+.video-people-emoji{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:120px;opacity:0.15;
+  z-index:1;
+}
+
+.story-right{padding:40px 40px 40px 32px}
+.stats-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;height:100%;align-content:center;
+}
+.stat-card{
+  background:var(--white);border-radius:16px;
+  padding:24px 20px;
+  display:flex;align-items:flex-start;gap:12px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.05);
+  transition:transform 0.2s;
+}
+.stat-card:hover{transform:translateY(-2px)}
+.stat-icon{font-size:24px;flex-shrink:0;margin-top:2px}
+.stat-num{font-size:26px;font-weight:800;color:var(--black);line-height:1}
+.stat-label{font-size:12px;color:var(--gray);margin-top:3px}
+
+/* ── APP + FRANCHISE SECTION ── */
+.app-franchise{
+  display:grid;grid-template-columns:0.9fr 1fr 1fr;
+  gap:0;
+  background:var(--cream-dark);
+  border-top:1px solid rgba(0,0,0,0.07);
+}
+.app-left{
+  position:relative;
+  overflow:hidden;
+  min-height:500px;
+  background:var(--cream);
+  border-right:1px solid rgba(0,0,0,0.07);
+}
+.app-phone-mock{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:200px;
+}
+.phone-frame{
+  background:#111;border-radius:28px;
+  padding:12px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.25);
+  position:relative;
+}
+.phone-screen{
+  background:#F5B800;border-radius:18px;
+  overflow:hidden;
+  font-family:'DM Sans',sans-serif;
+}
+.phone-top-bar{
+  background:#1a1a1a;padding:8px 16px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.phone-greeting{
+  font-size:8px;color:#aaa;
+}
+.phone-greeting strong{color:#fff;font-size:10px;display:block}
+.phone-points-badge{
+  background:#F5B800;color:#000;
+  font-size:8px;font-weight:700;
+  padding:3px 8px;border-radius:20px;
+}
+.phone-body{background:#fff;padding:10px}
+.phone-action-row{display:flex;gap:6px;margin-bottom:10px}
+.phone-btn{
+  flex:1;background:#F5B800;color:#000;
+  border:none;border-radius:16px;padding:8px 4px;
+  font-size:8px;font-weight:700;cursor:pointer;text-align:center;
+}
+.phone-btn.outline{background:transparent;border:1px solid #ddd;color:#333}
+.phone-section-title{font-size:9px;font-weight:700;color:#111;margin-bottom:6px}
+.phone-reward-card{
+  background:linear-gradient(135deg,#F5B800,#D9A200);
+  border-radius:10px;padding:10px;margin-bottom:8px;
+}
+.phone-reward-label{font-size:7px;color:rgba(0,0,0,0.6);text-transform:uppercase;letter-spacing:1px}
+.phone-reward-value{font-size:12px;font-weight:800;color:#000}
+.phone-reward-pts{font-size:7px;color:rgba(0,0,0,0.5)}
+.phone-most-ordered{margin-top:8px}
+.phone-item-row{
+  display:flex;align-items:center;gap:8px;
+  background:#f5f5f5;border-radius:8px;padding:6px 8px;
+}
+.phone-item-emoji{font-size:16px}
+.phone-item-name{font-size:8px;font-weight:600;color:#111}
+.phone-item-price{font-size:7px;color:#666}
+.burger-hand{
+  position:absolute;bottom:0;left:0;
+  font-size:100px;
+  filter:drop-shadow(4px -4px 12px rgba(0,0,0,0.2));
+  z-index:2;
+}
+
+.app-center{
+  padding:50px 40px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.app-headline{
+  font-family:'Caveat',cursive;
+  font-size:clamp(30px,3.5vw,48px);
+  line-height:1.1;color:var(--black);
+  margin-bottom:32px;
+}
+.app-features{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:24px;margin-bottom:36px;
+}
+.app-feature{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.app-feature-icon{
+  width:48px;height:48px;
+  background:var(--white);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.07);
+}
+.app-feature-title{font-size:13px;font-weight:700;color:var(--black)}
+.app-feature-sub{font-size:11px;color:var(--gray);margin-top:-4px}
+
+.app-store-btns{display:flex;gap:10px;flex-wrap:wrap}
+.store-btn{
+  background:var(--black);color:var(--white);
+  border-radius:10px;padding:10px 16px;
+  display:flex;align-items:center;gap:8px;
+  text-decoration:none;transition:transform 0.2s,background 0.2s;
+  cursor:pointer;border:none;
+}
+.store-btn:hover{transform:translateY(-2px);background:#333}
+.store-icon{font-size:20px}
+.store-text{line-height:1.2}
+.store-text small{font-size:8px;opacity:0.7;display:block;letter-spacing:0.5px;text-transform:uppercase}
+.store-text strong{font-size:13px;font-weight:700}
+
+.franchise-col{
+  padding:50px 40px 50px 32px;
+  border-left:1px solid rgba(0,0,0,0.07);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.franchise-eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gray);
+  margin-bottom:8px;
+}
+.franchise-title{
+  font-size:clamp(22px,2.5vw,32px);font-weight:800;
+  line-height:1.1;color:var(--black);margin-bottom:12px;
+}
+.franchise-body{font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:20px}
+
+/* World map SVG area */
+.franchise-map{
+  position:relative;
+  background:var(--white);
+  border-radius:16px;
+  padding:20px;
+  margin-bottom:20px;
+  min-height:180px;
+  overflow:hidden;
+}
+.map-svg{width:100%;height:auto;opacity:0.25}
+.map-pin{
+  position:absolute;
+  display:flex;flex-direction:column;align-items:center;
+  cursor:pointer;
+}
+.map-pin-dot{
+  width:10px;height:10px;
+  background:var(--yellow);border-radius:50%;
+  border:2px solid var(--black);
+  box-shadow:0 0 0 3px rgba(245,184,0,0.3);
+  animation:pinPulse 2s ease infinite;
+}
+@keyframes pinPulse{
+  0%,100%{box-shadow:0 0 0 3px rgba(245,184,0,0.3)}
+  50%{box-shadow:0 0 0 6px rgba(245,184,0,0.15)}
+}
+.map-pin-label{
+  font-size:8px;font-weight:700;color:var(--black);
+  margin-top:3px;white-space:nowrap;
+  background:rgba(255,255,255,0.9);
+  padding:1px 4px;border-radius:3px;
+}
+
+.btn-learn-more{
+  background:var(--yellow);color:var(--black);
+  border:none;border-radius:30px;
+  padding:13px 28px;font-size:12px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
+  cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:all 0.2s;text-decoration:none;width:fit-content;
+}
+.btn-learn-more:hover{background:var(--yellow-dark);transform:translateY(-2px)}
+
+/* ── TESTIMONIALS ── */
+.testimonials{
+  background:var(--cream);
+  padding:60px 50px;
+  border-top:1px solid rgba(0,0,0,0.07);
+}
+.testimonials-label{
+  text-align:center;
+  font-size:11px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gray);
+  margin-bottom:8px;
+}
+.testimonials-underline{
+  width:60px;height:2px;background:var(--yellow);
+  border-radius:2px;margin:0 auto 40px;
+}
+.testimonials-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;max-width:1100px;margin:0 auto;
+}
+.testimonial-card{
+  background:var(--white);border-radius:16px;
+  padding:28px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.06);
+  position:relative;
+  transition:transform 0.2s;
+}
+.testimonial-card:hover{transform:translateY(-3px)}
+.quote-mark{
+  font-family:'Permanent Marker',cursive;
+  font-size:52px;color:var(--yellow);
+  line-height:0.8;margin-bottom:16px;
+  display:block;
+}
+.testimonial-text{
+  font-size:14px;line-height:1.7;color:#333;
+  margin-bottom:20px;font-style:italic;
+}
+.testimonial-author{font-size:12px;font-weight:700;color:var(--gray)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--black);
+  padding:60px 50px 32px;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:48px;margin-bottom:48px;
+}
+.footer-logo-wrap{
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.footer-logo-icon{
+  width:36px;height:42px;
+  background:var(--yellow);
+  border-radius:50% 50% 40% 40%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;position:relative;
+}
+.footer-logo-icon::after{
+  content:'';position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);
+  width:8px;height:8px;background:var(--yellow);
+  clip-path:polygon(50% 100%,0 0,100% 0);
+}
+.footer-brand-name{color:var(--white);font-weight:700;font-size:15px;letter-spacing:0.5px}
+.footer-tagline{font-size:13px;color:#777;line-height:1.7;margin-bottom:24px;max-width:280px}
+.footer-socials{display:flex;gap:10px}
+.social-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:#1E1E1E;border:1px solid #333;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;cursor:pointer;text-decoration:none;
+  transition:background 0.2s,border-color 0.2s;
+}
+.social-btn:hover{background:var(--yellow);border-color:var(--yellow)}
+.footer-col-title{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--yellow);font-weight:700;margin-bottom:18px;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{
+  font-size:13px;color:#888;text-decoration:none;
+  transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--white)}
+.footer-bottom{
+  border-top:1px solid #222;padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.footer-copy{font-size:12px;color:#555}
+.footer-legal{display:flex;gap:20px}
+.footer-legal a{font-size:12px;color:#555;text-decoration:none}
+.footer-legal a:hover{color:var(--yellow)}
+
+/* ── ANIMATIONS ── */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity 0.7s ease,transform 0.7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{min-height:50vw}
+  .story-section{grid-template-columns:1fr}
+  .app-franchise{grid-template-columns:1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px}
+  .nav-links{display:none}
+  nav{padding:0 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">📍</div>
+    <div class="nav-logo-text">
+      <strong>BURGER</strong>
+      <span>CAPITAL</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#rewards">Rewards</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#franchise">Franchise</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-order-nav" onclick="window.location='#menu'">
+      🍔 Order Now
+    </button>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      DUBAI'S #1 <span class="eyebrow-line"></span>
+    </div>
+    <h1 class="hero-title">
+      Woodfire<br>
+      <em>Burger</em><br>
+      Joint.
+    </h1>
+    <div class="hero-title-underline"></div>
+    <p class="hero-body">
+      From a single kitchen in Dubai to<br>
+      500M+ views worldwide.<br>
+      This is more than a burger.<br>
+      This is <strong>Burger Capital.</strong>
+    </p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Order Now &rarr;</a>
+      <a href="#story" class="btn-secondary">
+        <span class="play-circle">▶</span>
+        Watch Our Story
+      </a>
+    </div>
+    <div class="hero-social-proof">
+      <div class="avatars">
+        <div class="avatar" style="background:linear-gradient(135deg,#c9853a,#8B4A10)">F</div>
+        <div class="avatar" style="background:linear-gradient(135deg,#7a5c3a,#4a3010)">A</div>
+        <div class="avatar" style="background:linear-gradient(135deg,#a06030,#604010)">M</div>
+        <div class="avatar" style="background:linear-gradient(135deg,#c0803a,#805020)">S</div>
+        <div class="avatar" style="background:linear-gradient(135deg,#906040,#503020)">K</div>
+        <div class="avatar" style="background:linear-gradient(135deg,#d09050,#906030)">R</div>
+      </div>
+      <div class="social-proof-text">
+        <strong>500M+</strong>
+        <span>Viral Views</span>
+        <div class="underline-yellow"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-burger-placeholder">
+      <div class="bc-watermark">BURGE<br>CAPITA</div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-inner">
+        Flame<br>Grilled.<br>Real.<br>Every time.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ MOST LOVED ══════════════ -->
+<section class="most-loved" id="menu">
+  <div class="section-header reveal">
+    <span class="section-title">MOST LOVED</span>
+    <span class="heart-icon">🤍</span>
+  </div>
+
+  <div class="menu-scroll-wrap">
+    <div class="menu-scroll" id="menuScroll">
+      <div class="menu-card reveal reveal-delay-1">
+        <div class="menu-card-img img1">🍔</div>
+        <div class="menu-card-body">
+          <p class="menu-card-name">Woody Woodfire Burger</p>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">AED 61</span>
+            <span class="flame-icon">🔥</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-2" style="position:relative">
+        <div class="menu-card-img img2">🍔</div>
+        <div class="best-seller-badge">BEST<br>SELLER</div>
+        <div class="menu-card-body">
+          <p class="menu-card-name">Capital Boy (With Truffle)</p>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">AED 131</span>
+            <span class="flame-icon">🔥</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-2">
+        <div class="menu-card-img img3">🌯</div>
+        <div class="menu-card-body">
+          <p class="menu-card-name">Woodfire Wrapz</p>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">AED 72</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-3">
+        <div class="menu-card-img img4">🍔</div>
+        <div class="menu-card-body">
+          <p class="menu-card-name">Triple Woody Cheeseburger</p>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">AED 79</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-3">
+        <div class="menu-card-img img5">🍔</div>
+        <div class="menu-card-body">
+          <p class="menu-card-name">Abu Dhabi Truffle Burger (With Patty & Ribs)</p>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">AED 73</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-4">
+        <div class="menu-card-img img6">🍔</div>
+        <div class="menu-card-body">
+          <p class="menu-card-name">The Smokey Capital</p>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">AED 69</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra padding card -->
+      <div style="flex-shrink:0;width:24px"></div>
+    </div>
+
+    <button class="scroll-arrow" onclick="document.getElementById('menuScroll').scrollBy({left:200,behavior:'smooth'})">
+      &rsaquo;
+    </button>
+  </div>
+
+  <div class="view-full-menu reveal">
+    <a href="#menu">VIEW FULL MENU</a>
+  </div>
+</section>
+
+<!-- ══════════════ STORY ══════════════ -->
+<section class="story-section" id="story">
+  <div class="story-left reveal">
+    <p class="story-eyebrow">OUR STORY</p>
+    <h2 class="story-headline">It started with a passion<br>for perfection.</h2>
+    <p class="story-body">
+      No shortcuts. No compromises.<br>
+      Just the pursuit of the perfect burger.<br>
+      Every single day.<br><br>
+      From Dubai to the world.
+    </p>
+    <div class="story-signature">Faisal</div>
+    <p class="story-signature-sub">Founder, Burger Capital</p>
+  </div>
+
+  <div class="story-center reveal reveal-delay-1">
+    <div class="story-video-placeholder" onclick="alert('Video player coming soon!')">
+      <div class="video-people-emoji">👫</div>
+      <div class="play-btn-big">▶</div>
+      <div class="watch-story-label">Watch<br>Our Story</div>
+    </div>
+  </div>
+
+  <div class="story-right reveal reveal-delay-2">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-icon">👁️</span>
+        <div>
+          <div class="stat-num">500M+</div>
+          <div class="stat-label">Viral Views</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🍔</span>
+        <div>
+          <div class="stat-num">1M+</div>
+          <div class="stat-label">Burgers Sold</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">📍</span>
+        <div>
+          <div class="stat-num">7+</div>
+          <div class="stat-label">Locations</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">👥</span>
+        <div>
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Team Members</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ APP + FRANCHISE ══════════════ -->
+<section class="app-franchise" id="rewards">
+  <!-- Phone mockup column -->
+  <div class="app-left">
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:30px;display:flex;justify-content:center;z-index:3">
+      <div class="app-phone-mock">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-top-bar">
+              <div class="phone-greeting">
+                🔥 Hey, Capital Crew 👋
+                <strong>Ready for your next bite?</strong>
+              </div>
+              <div class="phone-points-badge">320 pts</div>
+            </div>
+            <div style="background:#fff;padding:10px">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+                <span style="font-size:8px;font-weight:700;color:#111">🏅 Gold Member</span>
+              </div>
+              <div class="phone-action-row">
+                <button class="phone-btn">Order Now</button>
+                <button class="phone-btn outline">Pre-Order</button>
+              </div>
+              <div class="phone-section-title">Your Rewards</div>
+              <div class="phone-reward-card">
+                <div class="phone-reward-label">🎁 Your Next Reward</div>
+                <div class="phone-reward-value">FREE BURGER</div>
+                <div class="phone-reward-pts" style="display:flex;justify-content:space-between;margin-top:4px">
+                  <span>500 pts required</span>
+                  <span style="font-size:16px">🍔</span>
+                </div>
+              </div>
+              <div class="phone-section-title">Most Ordered</div>
+              <div class="phone-item-row">
+                <span class="phone-item-emoji">🍔</span>
+                <div>
+                  <div class="phone-item-name">Woody Woodfire Burger</div>
+                  <div class="phone-item-price">AED 61 · ⭐⭐⭐⭐⭐</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Burger in hand overlay -->
+    <div style="position:absolute;bottom:0;left:-10px;font-size:90px;z-index:2;filter:drop-shadow(4px -8px 16px rgba(0,0,0,0.15));transform:rotate(-10deg)">🍔</div>
+  </div>
+
+  <!-- App features column -->
+  <div class="app-center reveal">
+    <h2 class="app-headline">
+      More than an order.<br>It's a community.
+    </h2>
+    <div class="app-features">
+      <div class="app-feature">
+        <div class="app-feature-icon">🎯</div>
+        <div class="app-feature-title">Earn Points</div>
+        <div class="app-feature-sub">Every order</div>
+      </div>
+      <div class="app-feature">
+        <div class="app-feature-icon">⭐</div>
+        <div class="app-feature-title">Exclusive Offers</div>
+        <div class="app-feature-sub">Members only</div>
+      </div>
+      <div class="app-feature">
+        <div class="app-feature-icon">⏰</div>
+        <div class="app-feature-title">Pre-Order</div>
+        <div class="app-feature-sub">Skip the queue</div>
+      </div>
+      <div class="app-feature">
+        <div class="app-feature-icon">🍔</div>
+        <div class="app-feature-title">Free Burger</div>
+        <div class="app-feature-sub">On first app order</div>
+      </div>
+    </div>
+    <div class="app-store-btns">
+      <a class="store-btn" href="#">
+        <span class="store-icon">🍎</span>
+        <div class="store-text">
+          <small>Download on the</small>
+          <strong>App Store</strong>
+        </div>
+      </a>
+      <a class="store-btn" href="#">
+        <span class="store-icon">▶️</span>
+        <div class="store-text">
+          <small>Get it on</small>
+          <strong>Google Play</strong>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Franchise column -->
+  <div class="franchise-col reveal reveal-delay-2" id="franchise">
+    <p class="franchise-eyebrow">BECOME PART OF THE EMPIRE</p>
+    <h2 class="franchise-title">FRANCHISE<br>OPPORTUNITIES</h2>
+    <p class="franchise-body">We're expanding globally.<br>Join the Burger Capital family.</p>
+
+    <!-- Map with pins -->
+    <div class="franchise-map">
+      <svg class="map-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Simplified world map paths -->
+        <path d="M 30 80 Q 50 60 80 70 Q 100 65 120 75 Q 140 70 160 80 Q 180 75 200 85 Q 220 80 240 90 L 240 130 Q 220 140 200 135 Q 180 145 160 140 Q 140 150 120 145 Q 100 155 80 150 Q 60 145 30 130 Z" fill="#ccc" stroke="none"/>
+        <path d="M 240 70 Q 260 60 280 65 Q 300 60 320 70 Q 340 65 370 75 L 370 120 Q 350 130 320 125 Q 300 135 280 130 Q 260 140 240 130 Z" fill="#ccc" stroke="none"/>
+        <path d="M 80 40 Q 100 30 130 35 Q 120 50 100 55 Q 85 52 80 40 Z" fill="#ccc"/>
+        <path d="M 150 40 Q 170 30 200 38 Q 220 35 250 42 Q 240 58 210 60 Q 185 62 160 55 Z" fill="#ccc"/>
+        <path d="M 120 155 Q 130 145 145 150 Q 140 175 130 185 Q 122 178 120 155 Z" fill="#ccc"/>
+        <path d="M 90 130 Q 105 125 115 135 Q 110 160 98 165 Q 88 155 90 130 Z" fill="#ccc"/>
+        <path d="M 310 50 Q 340 40 380 45 Q 390 60 370 70 Q 350 65 310 65 Z" fill="#ccc"/>
+        <path d="M 280 140 Q 310 135 340 140 Q 345 155 325 160 Q 300 158 280 152 Z" fill="#ccc"/>
+      </svg>
+
+      <!-- Map pins -->
+      <div class="map-pin" style="left:18%;top:35%">
+        <div class="map-pin-dot" style="background:#F5B800"></div>
+        <div class="map-pin-label">Dubai</div>
+      </div>
+      <div class="map-pin" style="left:46%;top:25%">
+        <div class="map-pin-dot"></div>
+        <div class="map-pin-label">Riyadh</div>
+      </div>
+      <div class="map-pin" style="left:82%;top:20%">
+        <div class="map-pin-dot"></div>
+        <div class="map-pin-label">Tokyo</div>
+      </div>
+      <div class="map-pin" style="left:72%;top:55%">
+        <div class="map-pin-dot"></div>
+        <div class="map-pin-label">Manila</div>
+      </div>
+      <div class="map-pin" style="left:68%;top:68%">
+        <div class="map-pin-dot"></div>
+        <div class="map-pin-label">Singapore</div>
+      </div>
+    </div>
+
+    <a href="#contact" class="btn-learn-more">LEARN MORE &rsaquo;</a>
+  </div>
+</section>
+
+<!-- ══════════════ TESTIMONIALS ══════════════ -->
+<section class="testimonials" id="contact">
+  <p class="testimonials-label reveal">WHAT PEOPLE SAY</p>
+  <div class="testimonials-underline reveal"></div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal reveal-delay-1">
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">The woodfire flavor is next level. Nothing like it in Dubai!</p>
+      <p class="testimonial-author">– @FoodieDXB</p>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">The most viral burger for a reason.</p>
+      <p class="testimonial-author">– @TastyTravels</p>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-3">
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">I tried it once, now I'm addicted.</p>
+      <p class="testimonial-author">– @BurgerLovers</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo-wrap">
+        <div class="footer-logo-icon">📍</div>
+        <div>
+          <div class="footer-brand-name">BURGER CAPITAL</div>
+        </div>
+      </div>
+      <p class="footer-tagline">From a single kitchen in Dubai to 500M+ views worldwide. No shortcuts. No compromises.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="#" aria-label="Instagram">📷</a>
+        <a class="social-btn" href="#" aria-label="TikTok">🎵</a>
+        <a class="social-btn" href="#" aria-label="YouTube">▶️</a>
+        <a class="social-btn" href="#" aria-label="Twitter">🐦</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Quick Links</p>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#rewards">Rewards</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Visit Us</p>
+      <ul class="footer-links">
+        <li><a href="#">JBR Walk, Dubai</a></li>
+        <li><a href="#">DIFC, Dubai</a></li>
+        <li><a href="#">Abu Dhabi</a></li>
+        <li><a href="#">12pm – 12am Daily</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Company</p>
+      <ul class="footer-links">
+        <li><a href="#franchise">Franchise</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Burger Capital. All rights reserved. Dubai, UAE.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Active nav link
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if(a.getAttribute('href') === '#'+current) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
